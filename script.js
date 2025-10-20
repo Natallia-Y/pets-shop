@@ -84,3 +84,63 @@ const items = [
     img: "./img/12.jpeg",
   },
 ];
+
+const container = document.querySelector('#shop-items')
+const templateItem = document.querySelector('#item-template');
+
+renderItems(items);
+
+function renderItems(array) {
+
+  array.forEach(item => {
+    const card = makeItemByTemplate(item);
+    container.append(card);
+  });
+};
+
+function makeItemByTemplate(item) {
+
+  const myItem = templateItem.content.cloneNode(true);
+
+  myItem.querySelector('h1').textContent = item.title;
+  myItem.querySelector('p').textContent = item.description;
+  const tagsContainer = myItem.querySelector('.tags');
+  item.tags.forEach(tagText => {
+    const tag = document.createElement('span');
+    tag.textContent = tagText;
+    tag.classList.add('tag');
+    tagsContainer.append(tag);
+  });
+  myItem.querySelector('.price').textContent = item.price;
+  myItem.querySelector('img').src = item.img;
+
+
+  return myItem;
+};
+
+const searchButton = document.querySelector('#search-btn');
+const searchInput = document.querySelector('#search-input');
+const resultFound = document.querySelector('#nothing-found');
+
+searchButton.addEventListener('click', function () {
+  const searchValue = searchInput.value.trim().toLowerCase();
+
+  const filterItems = items.filter(element => {
+    return element.title.toLowerCase().includes(searchValue);
+  });
+
+  container.innerHTML = '';
+  
+  if (filterItems.length > 0) {
+    renderItems(filterItems);
+  } else {
+    resultFound.textContent = 'Ничего не найдено';
+    container.append(resultFound);
+  }
+
+  searchInput.value = '';
+})
+
+
+
+
